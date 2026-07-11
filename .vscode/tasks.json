@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Dashboard",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-u", "${workspaceFolder}/main.py"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "Run Headless",
+      "type": "shell",
+      "command": "${command:python.interpreterPath}",
+      "args": ["-u", "${workspaceFolder}/main.py", "--headless"],
+      "presentation": { "reveal": "always" }
+    }
+  ]
+}

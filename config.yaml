@@ -1,0 +1,61 @@
+cameras:
+  - id: "cam_01"
+    name: "Cam 01"
+    location: "Main Entrance"
+    stream: "http://10.35.231.213:4747/video"
+  - id: "cam_02"
+    name: "Cam 02"
+    location: "Library Entrance"
+    stream: "inactive"
+  - id: "cam_03"
+    name: "Cam 03"
+    location: "Parking Lot"
+    stream: "inactive"
+  - id: "cam_04"
+    name: "Cam 04"
+    location: "Rear Exit"
+    stream: "inactive"
+
+detection:
+  yolo_model: "C:/SentinelModels/yolov8n.pt"
+  confidence_threshold: 0.5
+  line_crossing:
+    cam_01:
+      - [100, 300]
+      - [540, 300]
+
+anomaly:
+  loitering_threshold_seconds: 30
+  loitering_zone:
+    x_min: 0.3
+    x_max: 0.7
+    y_min: 0.3
+    y_max: 0.7
+  sudden_movement_velocity_threshold: 80
+  abnormal_movement_error_threshold: 0.15
+  clip_duration_seconds: 20
+  aggression_confidence_threshold: 0.75
+  aggression_window_seconds: 3
+
+alerts:
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    sender: ""
+    password: ""
+    recipient: "security@example.com"
+  sms:
+    enabled: false
+    twilio_sid: ""
+    twilio_token: ""
+    twilio_from: ""
+    twilio_to: ""
+
+database:
+  path: "data/surveillance.db"
+
+logging:
+  json_log_path: "data/logs/events.jsonl"
+  csv_log_path: "data/logs/events.csv"
+  clips_dir: "data/clips"
